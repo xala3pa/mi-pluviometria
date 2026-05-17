@@ -146,6 +146,12 @@ const updateStats = () => {
     if (noteDisplay) {
         noteDisplay.textContent = dayNote ? `📝 ${dayNote}` : '';
     }
+
+    // Update FAB icon and date badge
+    const addBtn = elements.addTodayBtn;
+    const badge = document.getElementById('fabDateBadge');
+    addBtn.textContent = dayItem ? '✏️' : '+';
+    badge.textContent = state.selectedDate.toLocaleDateString('es-ES', { day: 'numeric', month: 'short' });
 };
 
 // Calendar Logic
