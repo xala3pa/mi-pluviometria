@@ -1,0 +1,8 @@
+# Tooling
+.superpowers/
+.claude/
+.nwave/
+
+# OS
+.DS_Store
+Thumbs.db
