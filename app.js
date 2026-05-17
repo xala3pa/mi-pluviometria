@@ -224,6 +224,7 @@ const openModal = () => {
 
     elements.modalDate.textContent = state.selectedDate.toLocaleDateString('es-ES', { weekday: 'long', day: 'numeric', month: 'long' });
     elements.editModal.hidden = false;
+    elements.deleteEntryBtn.style.display = item ? '' : 'none';
     elements.rainfallInput.focus();
 };
 
