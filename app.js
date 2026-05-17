@@ -322,6 +322,30 @@ const initListeners = () => {
             storage.setLocation(newLocation);
         });
     }
+
+    // Swipe to navigate months
+    let touchStartX = 0;
+    let touchStartY = 0;
+    const calendarSection = document.querySelector('.calendar-section');
+
+    calendarSection.addEventListener('touchstart', (e) => {
+        touchStartX = e.changedTouches[0].clientX;
+        touchStartY = e.changedTouches[0].clientY;
+    }, { passive: true });
+
+    calendarSection.addEventListener('touchend', (e) => {
+        const dx = e.changedTouches[0].clientX - touchStartX;
+        const dy = e.changedTouches[0].clientY - touchStartY;
+        if (Math.abs(dx) > 50 && Math.abs(dy) < 30) {
+            if (dx < 0) {
+                state.currentDate.setMonth(state.currentDate.getMonth() + 1);
+            } else {
+                state.currentDate.setMonth(state.currentDate.getMonth() - 1);
+            }
+            renderCalendar();
+            updateStats();
+        }
+    }, { passive: true });
 };
 
 // Init
