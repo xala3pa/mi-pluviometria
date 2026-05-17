@@ -162,6 +162,16 @@ const renderCalendar = () => {
     elements.calendarMonthYear.textContent = new Date(year, month).toLocaleDateString('es-ES', { month: 'long', year: 'numeric' });
     elements.calendarGrid.innerHTML = '';
 
+    // Compute max mm in visible month for intensity scaling
+    const monthValues = Object.entries(state.rainfallData)
+        .filter(([key]) => {
+            const [y, m] = key.split('-').map(Number);
+            return y === year && m === month + 1;
+        })
+        .map(([, item]) => (typeof item === 'object' ? item.value : item));
+    const monthMax = monthValues.length > 0 ? Math.max(...monthValues) : 0;
+    const denominator = monthMax > 0 ? monthMax : 1;
+
     const firstDay = new Date(year, month, 1).getDay(); // 0 = Sunday
     const daysInMonth = new Date(year, month + 1, 0).getDate();
 
@@ -188,7 +198,15 @@ const renderCalendar = () => {
 
         if (val !== undefined) {
             dayEl.classList.add('has-data');
-            // Optional: show value in calendar? Maybe too crowded.
+            const intensity = val / denominator; // 0.0 – 1.0
+            const dotSize = 4 + intensity * 6;  // 4px – 10px
+            const dotOpacity = Math.max(0.3, intensity); // 0.3 – 1.0
+            const dot = document.createElement('div');
+            dot.className = 'rain-dot';
+            dot.style.width = `${dotSize}px`;
+            dot.style.height = `${dotSize}px`;
+            dot.style.opacity = dotOpacity;
+            dayEl.appendChild(dot);
         }
 
         if (note) {
