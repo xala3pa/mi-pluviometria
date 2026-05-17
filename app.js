@@ -16,7 +16,7 @@ const elements = {
     prevMonthBtn: document.getElementById('prevMonth'),
     nextMonthBtn: document.getElementById('nextMonth'),
     currentDateDisplay: document.getElementById('currentDateDisplay'),
-    locationSelect: document.getElementById('locationSelect'),
+    locationToggle: document.getElementById('locationToggle'),
 
     // Stats
     dailyTotal: document.getElementById('dailyTotal'),
@@ -294,12 +294,14 @@ const initListeners = () => {
     });
 
     // Location Change
-    if (elements.locationSelect) {
-        elements.locationSelect.addEventListener('change', (e) => {
-            const newLocation = e.target.value;
+    if (elements.locationToggle) {
+        elements.locationToggle.addEventListener('click', (e) => {
+            const btn = e.target.closest('.location-btn');
+            if (!btn) return;
+            const newLocation = btn.dataset.location;
+            elements.locationToggle.querySelectorAll('.location-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
             storage.setLocation(newLocation);
-            // Reset selection to today or keep? Let's keep for now.
-            // renderCalendar will be called by onDataUpdate
         });
     }
 };
