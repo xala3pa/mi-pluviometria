@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Pluviometría</title>
+    <meta name="description" content="Registro diario de lluvias">
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#1a1b1e">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="app-container">
+        <header class="app-header">
+            <div class="header-top">
+                <h1>Pluviometría</h1>
+                <div class="current-date" id="currentDateDisplay">Hoy</div>
+            </div>
+            <select id="locationSelect" class="location-select">
+                <option value="palazuelos">Palazuelos</option>
+                <option value="trespaderne">Trespaderne</option>
+            </select>
+        </header>
+
+        <main class="app-content">
+            <!-- Calendar Section -->
+            <section class="calendar-section">
+                <div class="calendar-header">
+                    <button id="prevMonth" class="icon-btn" aria-label="Mes anterior">&lt;</button>
+                    <h2 id="calendarMonthYear">Noviembre 2025</h2>
+                    <button id="nextMonth" class="icon-btn" aria-label="Siguiente mes">&gt;</button>
+                </div>
+                <div class="calendar-grid" id="calendarGrid">
+                    <!-- Calendar days will be injected here -->
+                </div>
+            </section>
+
+            <!-- Stats Section -->
+            <section class="stats-section">
+                <h3>Resumen</h3>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <h3>Día Seleccionado</h3>
+                        <p class="stat-value" id="dailyTotal">0 mm</p>
+                        <p class="stat-note" id="dailyNoteDisplay"></p>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-label">Semana</span>
+                        <span class="stat-value" id="weeklyTotal">0 mm</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-label">Mes</span>
+                        <span class="stat-value" id="monthlyTotal">0 mm</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-label">Año</span>
+                        <span class="stat-value" id="yearlyTotal">0 mm</span>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Floating Action Button for Today -->
+        <button class="fab" id="addTodayBtn" aria-label="Añadir o editar registro">
+            +
+        </button>
+
+        <!-- Input Modal -->
+        <div class="modal" id="inputModal" hidden>
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3 id="modalDateTitle">Fecha</h3>
+                    <button class="close-btn" id="closeModal">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <div class="input-group">
+                        <label for="rainfallInput">Precipitación (mm)</label>
+                        <input type="number" id="rainfallInput" step="0.1" min="0" placeholder="0.0"
+                            inputmode="decimal">
+                    </div>
+                    <div class="input-group">
+                        <label for="noteInput">Nota (opcional)</label>
+                        <input type="text" id="noteInput" placeholder="Ej: Nieve, Tormenta..." autocomplete="off">
+                    </div>
+                    <div class="quick-actions">
+                        <button class="chip" data-value="0">0</button>
+                        <button class="chip" data-value="5">5</button>
+                        <button class="chip" data-value="10">10</button>
+                        <button class="chip" data-value="20">20</button>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button class="btn btn-secondary" id="deleteEntryBtn">Borrar</button>
+                    <button class="btn btn-primary" id="saveEntryBtn">Guardar</button>
+                </div>
+            </div>
+            <div class="modal-backdrop"></div>
+        </div>
+
+        <!-- Toast Container -->
+        <div id="toastContainer" class="toast-container"></div>
+    </div>
+
+    <!-- Firebase SDKs -->
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-firestore.js"></script>
+
+    <!-- App Scripts -->
+    <script src="firebase-config.js"></script>
+    <script src="storage.js"></script>
+    <script src="app.js"></script>
+</body>
+
+</html>
