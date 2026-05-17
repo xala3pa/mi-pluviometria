@@ -113,9 +113,9 @@ const updateStats = () => {
         }
     });
 
-    // 3. Monthly (Viewed Month)
-    const viewYear = state.currentDate.getFullYear();
-    const viewMonth = state.currentDate.getMonth();
+    // 3. Monthly (Selected Month)
+    const viewYear = state.selectedDate.getFullYear();
+    const viewMonth = state.selectedDate.getMonth();
     let monthSum = 0;
 
     Object.entries(data).forEach(([key, item]) => {
