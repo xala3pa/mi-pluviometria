@@ -1,4 +1,4 @@
-const CACHE_NAME = 'pluvio-v1';
+const CACHE_NAME = 'pluvio-v2';
 const ASSETS = [
     './',
     './index.html',
