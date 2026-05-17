@@ -327,6 +327,7 @@ const initListeners = () => {
     let touchStartX = 0;
     let touchStartY = 0;
     const calendarSection = document.querySelector('.calendar-section');
+    if (!calendarSection) return;
 
     calendarSection.addEventListener('touchstart', (e) => {
         touchStartX = e.changedTouches[0].clientX;
