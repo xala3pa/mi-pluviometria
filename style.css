@@ -283,7 +283,7 @@ body {
 /* FAB */
 .fab-wrapper {
     position: absolute;
-    bottom: calc(var(--spacing-lg) + env(safe-area-inset-bottom, 0px));
+    bottom: calc(var(--spacing-lg) * 2 + env(safe-area-inset-bottom, 0px));
     right: calc(var(--spacing-lg) + env(safe-area-inset-right, 0px));
     display: flex;
     flex-direction: column;
